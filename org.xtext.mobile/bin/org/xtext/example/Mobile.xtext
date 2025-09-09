@@ -1,0 +1,437 @@
+grammar org.xtext.example.Mobile with org.eclipse.xtext.common.Terminals  hidden(WS, ML_COMMENT, SL_COMMENT)
+
+generate mobile "http://www.xtext.org/example/Mobile"
+
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+//KM3 (Data Model)
+Metamodel:
+	(bases+=Base)*;
+		 
+Base:
+	Import | Package ; 
+
+QualifiedName:
+	ID ('.' ID)*;
+
+QualifiedNameWithWildcard:
+	QualifiedName '.*'?;
+
+Import: 
+	'import' importedNamespace=QualifiedNameWithWildcard ';';
+ 
+Package:
+	'package' name=QualifiedName '{'
+	(elements+=Element)*
+	'}';
+
+Element:
+	 Classifier | UserInterface | Binding  ;
+	 
+
+Classifier: 
+	Class | Enumeration | Usecase 
+;
+
+UserInterface:
+	Screen | Menu;
+
+Binding:
+{Binding} 'bind' '{'
+	(binds+=Bind)*
+	'}';
+	
+Bind:
+	 BindScreen | BindOperation | BindProperty ; 
+
+BindScreen: 
+	'bindScreen' screen=[Screen|QualifiedName]
+	'to' class=[Class] ';';
+
+BindOperation: 
+	'bindOperation' button=[Button|QualifiedName]
+	'to' operation=[Usecase|QualifiedName] ';';
+
+BindProperty:
+	'bindProperty' viewGUIElement=[ViewGUIElement|QualifiedName]
+	'to' property=[Parameter|QualifiedName] ';';
+	
+Class:
+	'class' name=ID ('extends' supertypes+=[Class])? '{'
+	  classBodyElement+=ClassBodyElement* 
+	'}';
+	
+Enumeration: 
+	'enumeration' name=ID (':' type=Type)? '{'
+	   (literals+=EnumLiteral)*
+	'}';
+	 
+Usecase: 
+	'usecase' name=ID ('(' (params+=ParameterDeclaration (',' params+=ParameterDeclaration)*)?  ')')? (':' type=Type) '{'
+	 usecaseBodyElement+=UsecaseBodyElement*
+	'}';
+
+ClassBodyElement: 
+	Attribute | OperationDeclaration | Invariant | Stereotype;
+    	
+Attribute:  
+	'attribute' name=ID (kind=('identity'|'autoIdentity'|'derived'))? ':' type=Type ';';
+
+OperationDeclaration: 
+	'operation' name=ID '(' (params+=ParameterDeclaration (',' params+=ParameterDeclaration)*)? ')' (':' type=Type)?
+	('pre' ':' (preconditions+=Expression)* 
+	 'post' ':' (postconditions+=Expression)* 
+	 activity=Activity); 
+
+Invariant:
+	'invariant' invariant=Expression ';'; 
+
+Stereotype:
+	'stereotype' str=('cloud' | 'persistent' | 'application' | 'entity' | 'feature'
+					| 'CRUD' | 'create' | 'createProfile' | 'list' | 'edit' | 'delete' | 'searchBy' | 'add' | 'remove' | 'classify'
+					| 'light' | 'temperature' | 'gyroscope' | 'accelerometer' | 'gravity' | 'step_counter' 
+					| 'circleProgressBar') 
+					('=' ref = [Ref])? 
+					(':=' ref1 = [Ref] featureName=ID ref2 = [Ref])? ';' ;
+
+Ref:
+	Class | Enumeration | Usecase | ParameterDeclaration | Par | Parameter;
+	
+MachineLearning:
+	{MachineLearning} 'machineLearning:'
+	 'modelName:' modelName=ID
+	 'type:' type = ('audio' | 'image' | 'numData' | 'sensorData') 
+	 ('input:' (inputs+=BasicExpression (',' inputs+=BasicExpression)*)?)?
+	 ('vectorSize:' size1= INT '*' size2= INT)?
+	 'output:' (outputs+=ID (','outputs+=ID)*)  ';';
+	 
+Activity:
+	{Activity} 'activity:' (statements+=Statement ';')*;
+
+ParameterDeclaration:	
+    name=ID ':' type=Type;
+
+UsecaseBodyElement: 
+      Parameter | 
+      Precondition | 
+      {Extends} 'extends' extends=[Usecase] ';' | 
+      {ExtendedBy} 'extendBy' extendby=[Usecase] ';' | 
+      activity=Activity | 
+      UsecaseExpression |
+      Stereotype|
+      MachineLearning;
+      
+Parameter:
+	'parameter' name=ID ':' type=Type ';';
+
+Precondition:
+	'precondition' expression=Expression ';';
+
+UsecaseExpression:
+	'::' expression=Expression;
+
+EnumLiteral:
+	'literal' name=ID ';';
+    	  
+Type:
+	DataType | ref = [Classifier] | Collection;
+
+DataType:
+	dataType = Datatypes;
+
+enum Datatypes:
+	STRING  = "String" | BOOLEAN = "boolean" | INTEGER = "int" | DOUBLE = "double" | FLOAT = "float" 
+	| DATE = "date" | IMAGE = "image" | FILE = "file" | VOID = 'void';
+
+Collection: 
+  {Sequence} 'Sequence' '(' (ref = [Classifier] | dataType = Datatypes) ')' | 
+  {Set} 'Set' '(' (ref = [Classifier] | dataType = Datatypes) ')' | 
+  {Map} 'Map' '(' ( dataType = Datatypes ',' ref = [Classifier] | dataType = Datatypes ',' dataType2 = Datatypes ) ')' | 
+  {Function} 'Function' '(' (dataType = Datatypes | ref = [Classifier]) ',' (dataType2 = Datatypes | ref2 = [Classifier]) ')' ; 
+
+Expression:  
+    BasicExpression | ConditionalExpression | LambdaExpression | LetExpression;
+
+ConditionalExpression: 
+    'if' expression=Expression 
+    'then' expression1=Expression 'else' expression2=Expression 'endif'; 
+
+LambdaExpression: 
+    'lambda' name=ID ':' type=Type 'in' expression=Expression; 
+
+LetExpression: 
+    'let' name=ID ':' type=Type '=' expression=Expression 'in' expression1=Expression;
+    
+BasicExpression:
+	OperationExpression;
+	
+OperationExpression returns BasicExpression:
+    LogicalExpression ({OperationExpression.left=current} op=('..' | '->')  right=LogicalExpression)*;
+
+LogicalExpression returns BasicExpression:
+	EqualityExpression ({LogicalExpression.left=current} op=("||" | "&&")  right=EqualityExpression)*;
+
+EqualityExpression returns BasicExpression:
+	FactorExpression ({EqualityExpression.left=current} op=("==" | "!=" | ">=" | "<=" | ">" | "<") right=FactorExpression)*;
+
+FactorExpression returns BasicExpression:
+	Primary (({FactorExpression.left=current} op=('*' | '/' | '+' | '-' )) right=Primary)*;
+
+Primary returns BasicExpression:
+	{BractedExpression} '(' expression=BasicExpression ')' | {Not} "!" expression=Primary | Atomic  ;
+
+Atomic returns BasicExpression:
+	{SignedINT} value=SignedINTNumber |
+	{SignedDouble} value=SignedDoubleNumber |
+	{IntegerConstant} value=INT |
+	{DoubleConstant} value=INT '.' value2=INT |
+	{StringConstant} value=STRING |
+	{BoolConstant} value=('true' | 'false') |
+	{VariableRef} variable=ReferenceExpressionElement | 
+	{Ref} variable=Usage | 
+	{Factor2ExpressionRef} variable=Factor2Expression| 
+	{Result} 'result' ;
+		  
+Factor2Expression : 
+	  {Factor2Expression1} function=OCLFunction'(' expression=BasicExpression ')' | 
+	  {Factor2Expression2} 'oclAsType' '(' type=Type ')' | 
+      {Factor2Expression3} fun=OCLFun |
+      {Factor2Expression4} 'call' (call=[Call] | op2=Usage )  '(' ((params+=BasicExpression) (',' (params+=BasicExpression))*)? ')';
+	
+Call: 
+	OperationDeclaration | Usecase
+;
+
+enum OCLFunction:
+	POW='pow'| GCD='gcd'| AT='at'| UNION='union'| INTERSECTION='intersection'| INCLUDES='includes'| EXCLUDES='excludes'|
+	INCLUDING='including'| EXCLUDING='excluding'| APPLY='apply'| OCLISTYPEOF='oclIsTypeOf'| OCLISKINDOF='oclIsKindOf'|
+	COLLECT='collect' | SELECT='select'| REJECT='reject'| FORALL='forAll'| EXISTS='exists'| EXISTS1='exists1'| ONE='one';
+
+enum OCLFun:
+	SIZE='size()'| ISEMPTY='isEmpty()'| NOTEMPTY='notEmpty()'| ANY='any()'| LOG='log()'| EXP='exp()'| SIN='sin()'| COS='cos()'|
+	TAN='tan()'| ASIN='asin()'| ACOS='acos()'| ATAN='atan()'| LOG10='log10()'| FIRST='first()'| LAST='last()'| FRONT='front()'|
+	TAIL='tail()'| COSH='cosh()'| TANH='tanh()'| SINH='sinh()' | FLOOR='floor()'| CEIL='ceil()'| ROUND='round()'| ABS='abs()'|
+	OCLTYPE= 'oclType()'| OCLISUNDEFINED= 'oclIsUndefined()'| OCLISINVALID='oclIsInvalid()'| SUM='sum()'| PRD='prd()'| MAX='max()'|
+	MIN='min()'| SQRT='sqrt()'| CBRT='cbrt()'| SQR='sqr()';
+	
+ReferenceExpressionElement:
+	ref=[ReferenceExpression]  ;
+
+ReferenceExpression:
+	CreationStatement | ParameterDeclaration | Par | UsecaseBodyElement | Attribute | EnumLiteral | UnBoundedLoopStatement | Parameter;  	
+
+SignedINTNumber: 
+    '(' sign=('-'|'+') digit=INT ')' ;
+	
+SignedDoubleNumber:
+	  '(' sign=('-'|'+') digit=INT '.' digit2=INT ')' ;
+	  	
+//Behavior Model (Process Model)
+Statement:
+	LoopStatement | ConditionalStatement | CreationStatement | ExecuteExpression  ;
+
+LoopStatement:
+	BoundedLoopStatement | UnBoundedLoopStatement;
+
+BoundedLoopStatement:
+	'while' condition=Expression
+	'do' statement=Statement;
+
+UnBoundedLoopStatement:
+	'for' par=Par 'in' condition=Expression
+	'do' statement=Statement;
+
+ConditionalStatement:
+	'if' condition=Expression 'then' then=Statement
+	(=> 'else' elses=Statement)?;
+
+CreationStatement:	
+    'var' name=ID ':' type=Type;
+	
+ExecuteExpression:
+	EvaluationStatement | BasicStatements;
+	
+EvaluationStatement: 
+	(create=[CreationStatement] | sfRef=Usage | result='result') ':=' right=Expression ;
+	
+BasicStatements:
+	{SkipStatement} 'skip'  | {Continue} 'continue' | {Break} 'break' | 
+	{FullStatement} 'var' name=ID ':' type=Type ':=' expression1=Expression 
+	| {ExecutionStatement} 'execute' expression2=Expression | {ReturnStatement} 'return' ( expression3=Expression )?
+	| {BractedStatement} '(' statement=Statement ')'  | FunctionExpression;
+
+FunctionExpression:
+	name=ID '(' (params+=Expression (',' params+=Expression)*)? ')';
+	
+//UI Model
+Screen:
+	'screen' name=ID '{' 
+	(text+=STRING)*
+	(layout=Layout)?
+	(viewGUIElements+=ViewGUIElement)*
+	(style+=Style)* '}';
+
+enum Layout:
+	RELATIVE='relative' | TABLE='table';
+		
+Menu:
+	{Menu} 'menu' name=ID '{'
+	(items+=ItemMenu)*
+	'}';
+
+ItemMenu:
+	'item' '{' text=STRING
+	(icon=Icon)?
+	(show=Status)?
+	(subMenu+=ItemMenu)* '}';
+
+enum Icon:
+	INFO='info' | ALERT='alert';
+
+enum Status:
+	IFROOM='ifRoom' | NEVER='never' | ALWAYS='always' | WITHTEXT='withText';
+
+ViewGUIElement:
+	RadioGroup | Spinner | TextInput | TextView | Image | Switch | Button | Scroll | CheckBox | Bar   ;
+
+RadioGroup:
+	'radioGroup' name=ID '{' 
+	//for the related text view
+		('hint' hint=STRING)? 
+	//the appeared text
+		('orientation' ore=Orientation)? 
+		('label' label=STRING)?   
+		('style' style=StyleAssignment)? 
+		(items+=RadioButton)* '}' ; 
+
+enum Orientation:
+	VERTICAL='vertical' | HORIZONTAL='horizontal';
+	
+RadioButton:
+	'item' label=STRING
+	('check' checked=Boolean )? ;
+
+Boolean:
+	'false' | 'true' ;
+	
+Spinner:
+	'spinner' name=ID '{' 
+		('hint' hint=STRING)?
+		('label' label=STRING)?
+		('style' style=StyleAssignment)?
+		(items+=SpinnerItem)* '}';
+
+SpinnerItem:
+	'item' label=STRING ';';
+	
+TextInput:
+	'textInput' name=ID ('{'
+		('hint' hint=STRING)? 
+		('label' label=STRING)? 
+		('style' style=StyleAssignment)?
+		('type' type=TextInputType)? '}')?;
+
+enum TextInputType:
+	DEFAULT='none' | NAME='textPersonName' | DATE='date' | TIME='time' | NUMBER= "number|numberDecimal" |
+	EMAIL='textEmailAddress' | PASSWORD='textPassword' | PHONE='phone' | TEXTMULTILINE='textMultiLine';
+
+TextView:
+	'textView' name=ID '{' 
+		('hint' hint=STRING)? 
+		('label' label=STRING)?  
+		('style' style=StyleAssignment)? '}';
+
+Image:
+	'image' name=ID '{' 
+		 'src' src=STRING 
+		('height' height=INT)? 
+		('width' width=INT)? '}';
+		
+Switch:
+	'switch' name=ID '{'
+		 ('hint' hint=STRING)? 
+		 ('label' label=STRING)? 
+		 ('style' style=StyleAssignment)?
+		 ('check' (checked='true' | 'false'))? '}';
+		 
+Button:
+	'button' name=ID '{' 
+		 'label' label=STRING 
+		('style' style=StyleAssignment)? '}';
+
+Scroll:
+	'scroll' name=ID '{' (views+=ViewGUIElement)* '}';
+
+CheckBox:
+	'checkBox' name=ID '{' 
+		('hint' hint=STRING)? 
+		('label' label=STRING)? 
+		('style' style=StyleAssignment)?
+		('check' (checked='true' | 'false'))?  
+		 '}';
+
+Bar:
+	'bar' name=ID '{' 
+		('hint' hint=STRING)? 
+		('label' label=STRING)?
+		('style' style=StyleAssignment)?   
+		('type' type=BarType)? '}'
+		('start' (svalue=INT '.')? svalue2=INT )?
+		('end' (evalue=INT '.')? evalue2=INT )?
+		;
+
+BarType:
+	'loadingBar' | 'horizontalBar' | 'seekBar' | 'seekBarDiscrete' | 'ratingBar' ;
+
+StyleAssignment:
+	definition=StyleBody | reference=[Style];
+
+Style:
+	'style' name=ID 
+	body=StyleBody;
+
+StyleBody:
+	{StyleBody} '{' (('fontSize' fontSize=INT)? &
+	('textColor' textColor=Color)? &
+	('backgroundColor' backgroundColor=Color)? &
+	('textStyle' ((bold='bold'? &
+	italic='italic'?) | 'normal'))?) '}';
+
+Color:
+	{HexColorDef} color=HEX_COLOR |
+	{NamedColorDef} color=NamedColor;
+
+enum NamedColor:
+	BLACK='black' | BLUE='holo_blue_dark' | GRAY='darker_gray' | GREEN='holo_green_dark' |
+	PURPLE='holo_purple' | RED='holo_red_dark' | WHITE='white' | ORANGE='holo_orange_dark';
+
+terminal HEX_COLOR:
+	'#'
+	(('0'..'9' | 'A'..'F' | 'a'..'f') ('0'..'9' | 'A'..'F' | 'a'..'f'))?
+	('0'..'9' | 'A'..'F' | 'a'..'f') ('0'..'9' | 'A'..'F' | 'a'..'f')
+	('0'..'9' | 'A'..'F' | 'a'..'f') ('0'..'9' | 'A'..'F' | 'a'..'f')
+	('0'..'9' | 'A'..'F' | 'a'..'f') ('0'..'9' | 'A'..'F' | 'a'..'f');
+	
+Usage:
+    'ref' ref=RefExpression
+    ;
+
+Feature:
+    Attribute | OperationDeclaration | EnumLiteral
+;
+
+RefExpression:
+	DotExpression;
+		
+DotExpression returns RefExpression:
+    EntityRef ({DotExpression.head=current}  "." tail=[Feature] op=('()')?)* ;
+ 	
+EntityRef returns RefExpression:
+  {EntityRef} entity=[Refrence];
+  
+Refrence:
+	ParameterDeclaration | Attribute | Parameter  | Par  ;  	
+
+Par:
+	 name=ID ':' type=Type;
+

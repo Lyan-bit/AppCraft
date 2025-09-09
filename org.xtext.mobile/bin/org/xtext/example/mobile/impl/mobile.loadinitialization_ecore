@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="mobile" nsURI="http://www.xtext.org/example/Mobile" nsPrefix="mobile">
+  <eClassifiers xsi:type="ecore:EClass" name="Metamodel">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bases" upperBound="-1"
+        eType="#//Base" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Base"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Import" eSuperTypes="#//Base">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="importedNamespace" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Package" eSuperTypes="#//Base">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
+        eType="#//Element" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Element"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Classifier" eSuperTypes="#//Element"/>
+  <eClassifiers xsi:type="ecore:EClass" name="UserInterface" eSuperTypes="#//Element">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Binding" eSuperTypes="#//Element">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="binds" upperBound="-1"
+        eType="#//Bind" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Bind"/>
+  <eClassifiers xsi:type="ecore:EClass" name="BindScreen" eSuperTypes="#//Bind">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="screen" eType="#//Screen"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="class" eType="#//Class"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BindOperation" eSuperTypes="#//Bind">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="button" eType="#//Button"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="operation" eType="#//Usecase"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BindProperty" eSuperTypes="#//Bind">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="viewGUIElement" eType="#//ViewGUIElement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="property" eType="#//Parameter"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Class" eSuperTypes="#//Classifier #//Ref">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="supertypes" unique="false"
+        upperBound="-1" eType="#//Class"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="classBodyElement" upperBound="-1"
+        eType="#//ClassBodyElement" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Enumeration" eSuperTypes="#//Classifier #//Ref">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="literals" upperBound="-1"
+        eType="#//EnumLiteral" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Usecase" eSuperTypes="#//Classifier #//Ref #//Call">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="usecaseBodyElement" upperBound="-1"
+        eType="#//UsecaseBodyElement" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ClassBodyElement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Attribute" eSuperTypes="#//ClassBodyElement #//ReferenceExpression #//Feature #//Refrence">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OperationDeclaration" eSuperTypes="#//ClassBodyElement #//Call #//Feature">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="preconditions" upperBound="-1"
+        eType="#//Expression" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="postconditions" upperBound="-1"
+        eType="#//Expression" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="activity" eType="#//Activity"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Invariant" eSuperTypes="#//ClassBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="invariant" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Stereotype" eSuperTypes="#//ClassBodyElement #//UsecaseBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="str" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref" eType="#//Ref"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref1" eType="#//Ref"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="featureName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref2" eType="#//Ref"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Ref" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="#//Usage"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="MachineLearning" eSuperTypes="#//UsecaseBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="modelName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="inputs" upperBound="-1"
+        eType="#//BasicExpression" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="size1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="size2" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="outputs" unique="false"
+        upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Activity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
+        eType="#//Statement" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ParameterDeclaration" eSuperTypes="#//Ref #//ReferenceExpression #//Refrence">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UsecaseBodyElement" eSuperTypes="#//ReferenceExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="activity" eType="#//Activity"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Parameter" eSuperTypes="#//Ref #//UsecaseBodyElement #//Refrence">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Precondition" eSuperTypes="#//UsecaseBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UsecaseExpression" eSuperTypes="#//UsecaseBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EnumLiteral" eSuperTypes="#//ReferenceExpression #//Feature">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Type">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref" eType="#//Classifier"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataType" eType="#//Datatypes"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DataType" eSuperTypes="#//Type"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="Datatypes">
+    <eLiterals name="STRING" literal="String"/>
+    <eLiterals name="BOOLEAN" value="1" literal="boolean"/>
+    <eLiterals name="INTEGER" value="2" literal="int"/>
+    <eLiterals name="DOUBLE" value="3" literal="double"/>
+    <eLiterals name="FLOAT" value="4" literal="float"/>
+    <eLiterals name="DATE" value="5" literal="date"/>
+    <eLiterals name="IMAGE" value="6" literal="image"/>
+    <eLiterals name="FILE" value="7" literal="file"/>
+    <eLiterals name="VOID" value="8" literal="void"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Collection" eSuperTypes="#//Type"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Expression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ConditionalExpression" eSuperTypes="#//Expression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//Expression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression1" eType="#//Expression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression2" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LambdaExpression" eSuperTypes="#//Expression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LetExpression" eSuperTypes="#//Expression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//Expression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression1" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BasicExpression" eSuperTypes="#//Expression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Factor2Expression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Call">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="params" upperBound="-1"
+        eType="#//ParameterDeclaration" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="OCLFunction">
+    <eLiterals name="POW" literal="pow"/>
+    <eLiterals name="GCD" value="1" literal="gcd"/>
+    <eLiterals name="AT" value="2" literal="at"/>
+    <eLiterals name="UNION" value="3" literal="union"/>
+    <eLiterals name="INTERSECTION" value="4" literal="intersection"/>
+    <eLiterals name="INCLUDES" value="5" literal="includes"/>
+    <eLiterals name="EXCLUDES" value="6" literal="excludes"/>
+    <eLiterals name="INCLUDING" value="7" literal="including"/>
+    <eLiterals name="EXCLUDING" value="8" literal="excluding"/>
+    <eLiterals name="APPLY" value="9" literal="apply"/>
+    <eLiterals name="OCLISTYPEOF" value="10" literal="oclIsTypeOf"/>
+    <eLiterals name="OCLISKINDOF" value="11" literal="oclIsKindOf"/>
+    <eLiterals name="COLLECT" value="12" literal="collect"/>
+    <eLiterals name="SELECT" value="13" literal="select"/>
+    <eLiterals name="REJECT" value="14" literal="reject"/>
+    <eLiterals name="FORALL" value="15" literal="forAll"/>
+    <eLiterals name="EXISTS" value="16" literal="exists"/>
+    <eLiterals name="EXISTS1" value="17" literal="exists1"/>
+    <eLiterals name="ONE" value="18" literal="one"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="OCLFun">
+    <eLiterals name="SIZE" literal="size()"/>
+    <eLiterals name="ISEMPTY" value="1" literal="isEmpty()"/>
+    <eLiterals name="NOTEMPTY" value="2" literal="notEmpty()"/>
+    <eLiterals name="ANY" value="3" literal="any()"/>
+    <eLiterals name="LOG" value="4" literal="log()"/>
+    <eLiterals name="EXP" value="5" literal="exp()"/>
+    <eLiterals name="SIN" value="6" literal="sin()"/>
+    <eLiterals name="COS" value="7" literal="cos()"/>
+    <eLiterals name="TAN" value="8" literal="tan()"/>
+    <eLiterals name="ASIN" value="9" literal="asin()"/>
+    <eLiterals name="ACOS" value="10" literal="acos()"/>
+    <eLiterals name="ATAN" value="11" literal="atan()"/>
+    <eLiterals name="LOG10" value="12" literal="log10()"/>
+    <eLiterals name="FIRST" value="13" literal="first()"/>
+    <eLiterals name="LAST" value="14" literal="last()"/>
+    <eLiterals name="FRONT" value="15" literal="front()"/>
+    <eLiterals name="TAIL" value="16" literal="tail()"/>
+    <eLiterals name="COSH" value="17" literal="cosh()"/>
+    <eLiterals name="TANH" value="18" literal="tanh()"/>
+    <eLiterals name="SINH" value="19" literal="sinh()"/>
+    <eLiterals name="FLOOR" value="20" literal="floor()"/>
+    <eLiterals name="CEIL" value="21" literal="ceil()"/>
+    <eLiterals name="ROUND" value="22" literal="round()"/>
+    <eLiterals name="ABS" value="23" literal="abs()"/>
+    <eLiterals name="OCLTYPE" value="24" literal="oclType()"/>
+    <eLiterals name="OCLISUNDEFINED" value="25" literal="oclIsUndefined()"/>
+    <eLiterals name="OCLISINVALID" value="26" literal="oclIsInvalid()"/>
+    <eLiterals name="SUM" value="27" literal="sum()"/>
+    <eLiterals name="PRD" value="28" literal="prd()"/>
+    <eLiterals name="MAX" value="29" literal="max()"/>
+    <eLiterals name="MIN" value="30" literal="min()"/>
+    <eLiterals name="SQRT" value="31" literal="sqrt()"/>
+    <eLiterals name="CBRT" value="32" literal="cbrt()"/>
+    <eLiterals name="SQR" value="33" literal="sqr()"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ReferenceExpressionElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref" eType="#//ReferenceExpression"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ReferenceExpression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SignedINTNumber">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sign" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="digit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SignedDoubleNumber">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sign" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="digit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="digit2" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Statement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="LoopStatement" eSuperTypes="#//Statement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//Expression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statement" eType="#//Statement"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BoundedLoopStatement" eSuperTypes="#//LoopStatement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="UnBoundedLoopStatement" eSuperTypes="#//ReferenceExpression #//LoopStatement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="par" eType="#//Par" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ConditionalStatement" eSuperTypes="#//Statement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//Expression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="then" eType="#//Statement"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="elses" eType="#//Statement"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CreationStatement" eSuperTypes="#//ReferenceExpression #//Statement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ExecuteExpression" eSuperTypes="#//Statement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="EvaluationStatement" eSuperTypes="#//ExecuteExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="create" eType="#//CreationStatement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sfRef" eType="#//Usage"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="result" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="right" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BasicStatements" eSuperTypes="#//ExecuteExpression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FunctionExpression" eSuperTypes="#//BasicStatements">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="params" upperBound="-1"
+        eType="#//Expression" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Screen" eSuperTypes="#//UserInterface">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" unique="false" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" eType="#//Layout"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="viewGUIElements" upperBound="-1"
+        eType="#//ViewGUIElement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" upperBound="-1"
+        eType="#//Style" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Layout">
+    <eLiterals name="RELATIVE" literal="relative"/>
+    <eLiterals name="TABLE" value="1" literal="table"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Menu" eSuperTypes="#//UserInterface">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
+        eType="#//ItemMenu" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ItemMenu">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="icon" eType="#//Icon"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="show" eType="#//Status"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subMenu" upperBound="-1"
+        eType="#//ItemMenu" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Icon">
+    <eLiterals name="INFO" literal="info"/>
+    <eLiterals name="ALERT" value="1" literal="alert"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Status">
+    <eLiterals name="IFROOM" literal="ifRoom"/>
+    <eLiterals name="NEVER" value="1" literal="never"/>
+    <eLiterals name="ALWAYS" value="2" literal="always"/>
+    <eLiterals name="WITHTEXT" value="3" literal="withText"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RadioGroup" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ore" eType="#//Orientation"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
+        eType="#//RadioButton" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Orientation">
+    <eLiterals name="VERTICAL" literal="vertical"/>
+    <eLiterals name="HORIZONTAL" value="1" literal="horizontal"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RadioButton">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="checked" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Spinner" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1"
+        eType="#//SpinnerItem" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SpinnerItem">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TextInput" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="#//TextInputType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="TextInputType">
+    <eLiterals name="DEFAULT" literal="none"/>
+    <eLiterals name="NAME" value="1" literal="textPersonName"/>
+    <eLiterals name="DATE" value="2" literal="date"/>
+    <eLiterals name="TIME" value="3" literal="time"/>
+    <eLiterals name="NUMBER" value="4" literal="number|numberDecimal"/>
+    <eLiterals name="EMAIL" value="5" literal="textEmailAddress"/>
+    <eLiterals name="PASSWORD" value="6" literal="textPassword"/>
+    <eLiterals name="PHONE" value="7" literal="phone"/>
+    <eLiterals name="TEXTMULTILINE" value="8" literal="textMultiLine"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TextView" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Image" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="src" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="height" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Switch" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="checked" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Scroll" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="views" upperBound="-1"
+        eType="#//ViewGUIElement" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CheckBox" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="checked" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Bar" eSuperTypes="#//ViewGUIElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="style" eType="#//StyleAssignment"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="svalue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="svalue2" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="evalue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="evalue2" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StyleAssignment">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="definition" eType="#//StyleBody"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="reference" eType="#//Style"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Style">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="body" eType="#//StyleBody"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StyleBody">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fontSize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="textColor" eType="#//Color"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="backgroundColor" eType="#//Color"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="bold" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="italic" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Color"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="NamedColor">
+    <eLiterals name="BLACK" literal="black"/>
+    <eLiterals name="BLUE" value="1" literal="holo_blue_dark"/>
+    <eLiterals name="GRAY" value="2" literal="darker_gray"/>
+    <eLiterals name="GREEN" value="3" literal="holo_green_dark"/>
+    <eLiterals name="PURPLE" value="4" literal="holo_purple"/>
+    <eLiterals name="RED" value="5" literal="holo_red_dark"/>
+    <eLiterals name="WHITE" value="6" literal="white"/>
+    <eLiterals name="ORANGE" value="7" literal="holo_orange_dark"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Usage">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref" eType="#//RefExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Feature"/>
+  <eClassifiers xsi:type="ecore:EClass" name="RefExpression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Refrence"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Par" eSuperTypes="#//Ref #//ReferenceExpression #//Refrence">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Extends" eSuperTypes="#//UsecaseBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="extends" eType="#//Usecase"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ExtendedBy" eSuperTypes="#//UsecaseBodyElement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="extendby" eType="#//Usecase"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sequence" eSuperTypes="#//Collection"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Set" eSuperTypes="#//Collection"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Map" eSuperTypes="#//Collection">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataType2" eType="#//Datatypes"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Function" eSuperTypes="#//Collection">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataType2" eType="#//Datatypes"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ref2" eType="#//Classifier"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OperationExpression" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="left" eType="#//BasicExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="op" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="right" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LogicalExpression" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="left" eType="#//BasicExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="op" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="right" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EqualityExpression" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="left" eType="#//BasicExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="op" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="right" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="FactorExpression" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="left" eType="#//BasicExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="op" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="right" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BractedExpression" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Not" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SignedINT" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="value" eType="#//SignedINTNumber"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SignedDouble" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="value" eType="#//SignedDoubleNumber"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IntegerConstant" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DoubleConstant" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value2" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StringConstant" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BoolConstant" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="VariableRef" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="#//ReferenceExpressionElement"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Factor2ExpressionRef" eSuperTypes="#//BasicExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="#//Factor2Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Result" eSuperTypes="#//BasicExpression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Factor2Expression1" eSuperTypes="#//Factor2Expression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="function" eType="#//OCLFunction"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//BasicExpression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Factor2Expression2" eSuperTypes="#//Factor2Expression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Factor2Expression3" eSuperTypes="#//Factor2Expression">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fun" eType="#//OCLFun"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Factor2Expression4" eSuperTypes="#//Factor2Expression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="call" eType="#//Call"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="op2" eType="#//Usage" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="params" upperBound="-1"
+        eType="#//BasicExpression" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SkipStatement" eSuperTypes="#//BasicStatements"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Continue" eSuperTypes="#//BasicStatements"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Break" eSuperTypes="#//BasicStatements"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FullStatement" eSuperTypes="#//BasicStatements">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//Type" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression1" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ExecutionStatement" eSuperTypes="#//BasicStatements">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression2" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ReturnStatement" eSuperTypes="#//BasicStatements">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression3" eType="#//Expression"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BractedStatement" eSuperTypes="#//BasicStatements">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statement" eType="#//Statement"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="HexColorDef" eSuperTypes="#//Color">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="color" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NamedColorDef" eSuperTypes="#//Color">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="color" eType="#//NamedColor"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DotExpression" eSuperTypes="#//RefExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="head" eType="#//RefExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="tail" eType="#//Feature"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="op" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EntityRef" eSuperTypes="#//RefExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="entity" eType="#//Refrence"/>
+  </eClassifiers>
+</ecore:EPackage>
